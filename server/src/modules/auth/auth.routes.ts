@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import passport from 'passport'
 import { Router, type Request, type Response } from 'express'
 import { prisma } from '../../lib/prisma'
 import { signToken } from '../../lib/jwt'
@@ -18,6 +17,18 @@ const registerSchema = z.object({
 const loginSchema = z.object({
   email: z.string().trim().email('Correo electrónico no válido'),
   password: z.string().min(1, 'La contraseña es obligatoria'),
+})
+
+const updateProfileSchema = z.object({
+  nombre: z.string().trim().min(2, 'El nombre es obligatorio'),
+  apellidos: z.string().trim().min(2, 'Los apellidos son obligatorios'),
+  email: z.string().trim().email('Correo electrónico no válido'),
+  bio: z.string().trim().max(500, 'La biografía es demasiado larga').nullable().optional(),
+})
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'La contraseña actual es obligatoria'),
+  newPassword: z.string().min(6, 'La nueva contraseña debe tener al menos 6 caracteres'),
 })
 
 const userPublic = {
@@ -146,47 +157,58 @@ router.get('/me', requireAuth, async (req: Request, res: Response) => {
   res.json({ user: safeUser(user) })
 })
 
-router.get('/google', passport.authenticate('google', { session: false, scope: ['profile', 'email'] }))
-
-router.get(
-  '/google/callback',
-  passport.authenticate('google', { session: false }),
-  async (req: Request, res: Response) => {
-    const profile = req.user as any
-    const { emails, photos, displayName } = profile
-    const email = emails?.[0]?.value
-    const name = displayName
-    const picture = photos?.[0]?.value
-
-    if (!email) {
-      return res.status(400).json({ error: 'No se pudo obtener el email de Google' })
-    }
-
-    // Buscar usuario existente por email
-    const user = await prisma.usuario.findUnique({ where: { email } })
-
-    if (user) {
-      // Ya existe, iniciar sesión
-      const token = signToken(user)
-      res.redirect(`/?token=${token}`)
-    } else {
-      // Crear nuevo usuario con datos de Google
-      const seed = [...email].reduce((acc, c) => acc + c.charCodeAt(0), 0)
-      const passwordHash = await bcrypt.hash('temp12345', 10)
-      const nuevoUser = await prisma.usuario.create({
-        data: {
-          id: randomUUID(),
-          nombre: name ?? 'Usuario Google',
-          apellidos: '',
-          email,
-          passwordHash,
-          avatarColor: AVATAR_COLORS[seed % AVATAR_COLORS.length],
-        },
-      })
-      const token = signToken(nuevoUser)
-      res.redirect(`/?token=${token}`)
-    }
+router.put('/profile', requireAuth, async (req: Request, res: Response) => {
+  const { userId } = req as AuthedRequest
+  const parsed = updateProfileSchema.safeParse(req.body)
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Datos inválidos' })
+    return
   }
-)
+
+  const { nombre, apellidos, email, bio } = parsed.data
+  const existing = await prisma.usuario.findUnique({ where: { email } })
+  if (existing && existing.id !== userId) {
+    res.status(409).json({ error: 'Ya existe una cuenta con ese correo' })
+    return
+  }
+
+  const user = await prisma.usuario.update({
+    where: { id: userId },
+    data: {
+      nombre,
+      apellidos,
+      email,
+      bio: bio?.trim() ? bio.trim() : null,
+    },
+    select: userPublic,
+  })
+
+  res.json({ user: safeUser(user) })
+})
+
+router.put('/password', requireAuth, async (req: Request, res: Response) => {
+  const { userId } = req as AuthedRequest
+  const parsed = changePasswordSchema.safeParse(req.body)
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Datos inválidos' })
+    return
+  }
+
+  const user = await prisma.usuario.findUnique({ where: { id: userId } })
+  if (!user) {
+    res.status(404).json({ error: 'Usuario no encontrado' })
+    return
+  }
+
+  const ok = await bcrypt.compare(parsed.data.currentPassword, user.passwordHash)
+  if (!ok) {
+    res.status(400).json({ error: 'La contraseña actual no es correcta' })
+    return
+  }
+
+  const passwordHash = await bcrypt.hash(parsed.data.newPassword, 10)
+  await prisma.usuario.update({ where: { id: userId }, data: { passwordHash } })
+  res.json({ ok: true })
+})
 
 export default router

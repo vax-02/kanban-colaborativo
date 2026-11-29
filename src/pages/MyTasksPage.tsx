@@ -264,7 +264,7 @@ export default function MyTasksPage() {
                   {tasks.map((r, i) => (
                     <div
                       key={r.task.id}
-                      className={`flex items-center gap-3 px-4 py-3.5 transition hover:bg-ink-50 ${
+                      className={`flex items-center gap-3 px-4 py-3.5 transition hover:bg-ink-100 ${
                         i > 0 ? 'border-t border-ink-100' : ''
                       }`}
                     >

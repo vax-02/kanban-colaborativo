@@ -238,7 +238,7 @@ export default function Overview() {
             </div>
             <div className="flex items-center gap-3 text-[11px] font-semibold text-ink-500">
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-brand-500" /> Creadas
+                <span className="h-2 w-2 rounded-full bg-brand-500/120" /> Creadas
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-ink-200" /> Vencen
@@ -250,7 +250,7 @@ export default function Overview() {
               <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
                 <div className="flex h-28 w-full items-end justify-center gap-1.5">
                   <div
-                    className="w-3.5 rounded-t-md bg-brand-500"
+                    className="w-3.5 rounded-t-md bg-brand-500/120"
                     style={{ height: `${Math.max(w.creadas ? 12 : 4, (w.creadas / weekMax) * 100)}%` }}
                     title={`${w.creadas} creadas`}
                   />
@@ -362,7 +362,7 @@ export default function Overview() {
                       {shortName(b.nombre)}
                     </span>
                     <span
-                      className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold"
+                      className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold dark:bg-ink-100/90"
                       style={{ color: b.color }}
                     >
                       {b.done}/{b.tareas}

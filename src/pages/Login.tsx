@@ -204,28 +204,20 @@ export default function Login() {
             </div>
 
             {error && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-600">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-600 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
                 {error}
               </div>
             )}
 
             {mode === 'login' && (
-              <div className="flex items-center justify-between text-sm">
-                <label className="flex cursor-pointer items-center gap-2 text-ink-600">
-                  <input
-                    type="checkbox"
-                    defaultChecked
-                    className="h-4 w-4 rounded border-ink-300 accent-brand-600"
-                  />
-                  Recordarme
-                </label>
-                <a
-                  href="#"
-                  className="font-medium text-brand-600 hover:text-brand-700"
-                >
-                  ¿Olvidaste tu contraseña?
-                </a>
-              </div>
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-600">
+                <input
+                  type="checkbox"
+                  defaultChecked
+                  className="h-4 w-4 rounded border-ink-300 accent-brand-600"
+                />
+                Recordarme
+              </label>
             )}
 
             <button
@@ -247,35 +239,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="my-6 flex items-center gap-3 text-xs text-ink-400">
-            <div className="h-px flex-1 bg-ink-200" />
-            o continúa con
-            <div className="h-px flex-1 bg-ink-200" />
-          </div>
 
-<div className="grid grid-cols-1 gap-3 justify-center">
-            <button className="btn-ghost">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden>
-                <path
-                  fill="#4285F4"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.84 14.09A6.62 6.62 0 0 1 5.5 12c0-.73.13-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.47 1.18 4.93l3.66-2.84Z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38Z"
-                />
-              </svg>
-              Google
-            </button>
-          </div>
 
           <p className="mt-8 text-center text-sm text-ink-500">
             {mode === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?'}{' '}

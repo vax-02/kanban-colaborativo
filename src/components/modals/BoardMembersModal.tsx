@@ -270,7 +270,7 @@ export default function BoardMembersModal({ boardId, onClose }: Props) {
                               void handleCancelInvite(inv.usuario.id)
                             }}
                             disabled={busy === inv.usuario.id}
-                            className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-bold text-ink-500 transition hover:bg-ink-50 hover:text-rose-500 disabled:opacity-40"
+                            className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-ink-200 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink-500 transition hover:bg-ink-100 hover:text-rose-500 disabled:opacity-40"
                             title="Cancelar invitación"
                           >
                             {busy === inv.usuario.id ? (

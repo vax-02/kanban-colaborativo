@@ -151,7 +151,7 @@ export default function NotificationsPage() {
         <p className="py-10 text-center text-sm text-ink-400">Cargando…</p>
       ) : list.length === 0 ? (
         <div className="flex flex-col items-center rounded-2xl border border-dashed border-ink-300 bg-surface py-16 text-center">
-          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
+          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/12 text-brand-500">
             <Bell className="h-7 w-7" />
           </span>
           <p className="font-semibold text-ink-800">No hay notificaciones</p>

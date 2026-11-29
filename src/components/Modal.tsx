@@ -30,19 +30,19 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`flex max-h-[85vh] w-full flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl ${maxWidth}`}
+        className={`flex max-h-[85vh] w-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-surface shadow-2xl shadow-black/20 dark:shadow-black/50 ${maxWidth}`}
         role="dialog"
         aria-modal="true"
       >
         <div className="flex items-start justify-between border-b border-ink-200 px-6 pt-5 pb-4">
           <div className="flex items-start gap-3">
             {icon && (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/120/12 text-brand-600 dark:text-brand-300">
                 {icon}
               </div>
             )}

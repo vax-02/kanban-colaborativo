@@ -289,7 +289,7 @@ export default function CalendarPage() {
                   i > 0 && i % 7 !== 0 ? 'border-l' : ''
                 } ${i >= 7 ? 'border-t' : ''} ${
                   items.length > 0
-                    ? 'cursor-pointer hover:z-10 hover:bg-brand-50/50'
+                    ? 'cursor-pointer hover:z-10 hover:bg-brand-500/120/12/50'
                     : ''
                 }`}
               >
@@ -327,7 +327,7 @@ export default function CalendarPage() {
 
         {/* Estado de carga */}
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-2xl bg-white/70 text-sm font-medium text-ink-500 backdrop-blur-sm">
+          <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-2xl bg-white/70 text-sm font-medium text-ink-500 backdrop-blur-sm dark:bg-ink-50/70">
             <LoaderCircle className="h-5 w-5 animate-spin text-brand-600" />
             Cargando tareas…
           </div>

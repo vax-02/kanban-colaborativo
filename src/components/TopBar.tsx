@@ -118,7 +118,7 @@ export default function TopBar() {
                   id="topbar-search"
                   type="search"
                   placeholder="Buscar tarea, etiqueta o persona… (/)"
-                  className="w-full rounded-xl border border-ink-200 bg-ink-50 py-2.5 pr-24 pl-10 text-sm text-ink-800 transition outline-none placeholder:text-ink-400 focus:border-brand-400 focus:bg-surface focus:ring-4 focus:ring-brand-100"
+                  className="w-full rounded-xl border border-ink-200 bg-ink-50 py-2.5 pr-24 pl-10 text-sm text-ink-800 transition outline-none placeholder:text-ink-400 focus:border-brand-400 focus:bg-surface focus:ring-4 focus:ring-brand-500/15"
                 />
                 <kbd className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-ink-200 bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-ink-400">
                   ⌘K
@@ -200,7 +200,7 @@ export default function TopBar() {
             className={`relative cursor-pointer rounded-xl border p-2.5 transition ${
               openBell
                 ? 'border-ink-300 bg-ink-50 text-ink-700'
-                : 'border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-50'
+                : 'border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-100'
             }`}
             aria-label="Notificaciones"
             title="Notificaciones"
@@ -224,7 +224,7 @@ export default function TopBar() {
             className={`cursor-pointer rounded-xl border p-2.5 transition ${
               openMore
                 ? 'border-ink-300 bg-ink-50 text-ink-700'
-                : 'border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-50'
+                : 'border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-100'
             }`}
             aria-label="Más opciones"
             title="Más opciones"
@@ -316,7 +316,7 @@ function NotificationsPopover({ onClose }: { onClose: () => void }) {
           return (
             <li
               key={n.id}
-              className={`flex cursor-pointer gap-3 border-b border-ink-50 px-4 py-3 transition hover:bg-ink-50 ${
+              className={`flex cursor-pointer gap-3 border-b border-ink-100 px-4 py-3 transition hover:bg-ink-100 ${
                 isRead ? 'opacity-70' : ''
               }`}
               onClick={() => {
@@ -394,7 +394,7 @@ function MoreMenu({
             action()
             onClose()
           }}
-          className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50"
+          className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-100"
         >
           <Icon className="h-4 w-4 text-ink-400" />
           {label}
@@ -417,7 +417,7 @@ function MoreMenu({
             }
             onClose()
           }}
-          className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50"
+          className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-100"
         >
           {archivado ? (
             <ArchiveRestore className="h-4 w-4 text-ink-400" />
@@ -446,7 +446,7 @@ function MoreMenu({
           if (boardId) window.open(`/tableros/${boardId}/amplia`, '_blank')
           onClose()
         }}
-        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50 disabled:cursor-not-allowed"
+        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-100 disabled:cursor-not-allowed"
       >
         <ExternalLink className="h-4 w-4 text-ink-400" />
         Abrir en nueva pestaña

@@ -429,7 +429,7 @@ export default function KanbanBoard({
               <button
                 type="button"
                 onClick={() => onNewTask?.(col.id)}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-ink-300 bg-transparent py-2.5 text-xs font-semibold text-ink-400 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-ink-300 bg-transparent py-2.5 text-xs font-semibold text-ink-400 transition hover:border-brand-300 hover:bg-brand-500/120/120/12 hover:text-brand-600 dark:hover:text-brand-300"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Añadir tarjeta
@@ -443,7 +443,7 @@ export default function KanbanBoard({
         <button
           type="button"
           onClick={() => onNewColumn?.()}
-          className="flex min-w-[200px] cursor-pointer flex-col items-center justify-center gap-1.5 self-start rounded-2xl border-2 border-dashed border-ink-300 bg-ink-50/50 px-4 py-6 text-ink-400 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
+          className="flex min-w-[200px] cursor-pointer flex-col items-center justify-center gap-1.5 self-start rounded-2xl border-2 border-dashed border-ink-300 bg-ink-50/50 px-4 py-6 text-ink-400 transition hover:border-brand-300 hover:bg-brand-500/120/120/12 hover:text-brand-600 dark:hover:text-brand-300"
         >
           <Plus className="h-5 w-5" />
           <span className="text-xs font-bold">Añadir columna</span>

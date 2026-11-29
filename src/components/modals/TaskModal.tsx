@@ -445,7 +445,7 @@ export default function TaskModal({ boardId, columnId, taskId, onClose }: Props)
                     className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
                       activa
                         ? 'bg-ink-100 text-ink-900'
-                        : 'text-ink-500 hover:bg-ink-50 hover:text-ink-800'
+                        : 'text-ink-500 hover:bg-ink-100 hover:text-ink-800'
                     }`}
                   >
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
@@ -463,7 +463,7 @@ export default function TaskModal({ boardId, columnId, taskId, onClose }: Props)
               {board?.miembros.map((m) => (
                 <label
                   key={m.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 transition hover:bg-ink-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 transition hover:bg-ink-100"
                 >
                   <input
                     type="checkbox"

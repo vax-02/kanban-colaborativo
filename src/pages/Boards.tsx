@@ -138,7 +138,7 @@ export default function Boards() {
             {invites.map((inv) => (
               <li
                 key={inv.id}
-                className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200/70 bg-white/70 p-3"
+                className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200/70 bg-white/70 p-3 dark:border-amber-500/30 dark:bg-amber-500/10"
               >
                 <span
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
@@ -166,7 +166,7 @@ export default function Boards() {
                   <button
                     type="button"
                     onClick={() => void rejectInvitation(inv.id)}
-                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-600 transition hover:bg-ink-50"
+                    className="flex cursor-pointer items-center gap-1 rounded-lg border border-ink-200 bg-surface px-3 py-1.5 text-xs font-bold text-ink-600 transition hover:bg-ink-100"
                   >
                     <X className="h-3.5 w-3.5" />
                     Rechazar
@@ -271,7 +271,7 @@ export default function Boards() {
                   </span>
                   <div className="flex items-center gap-1">
                     {b.archivado && (
-                      <span className="flex h-6 items-center justify-center gap-1 rounded-md bg-white/80 px-1.5 text-[10px] font-bold text-ink-600">
+                      <span className="flex h-6 items-center justify-center gap-1 rounded-md bg-white/80 px-1.5 text-[10px] font-bold text-ink-600 dark:bg-ink-100/90 dark:text-ink-700">
                         <Archive className="h-3 w-3" />
                         Archivado
                       </span>
@@ -281,7 +281,7 @@ export default function Boards() {
                       onClick={(e) => onToggleFavorite(e, b)}
                       aria-label={b.esFavorito ? 'Quitar de favoritos' : 'Añadir a favoritos'}
                       className={`cursor-pointer rounded-md p-1 transition hover:scale-110 ${
-                        b.esFavorito ? 'bg-white/70' : 'bg-white/30 opacity-0 group-hover:opacity-100'
+                        b.esFavorito ? 'bg-white/70 dark:bg-ink-100/80' : 'bg-white/30 opacity-0 group-hover:opacity-100 dark:bg-ink-100/50'
                       }`}
                     >
                       <Star
@@ -291,7 +291,7 @@ export default function Boards() {
                       />
                     </button>
                     {b.esPrivado && (
-                      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/80">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/80 dark:bg-ink-100/90">
                         <Lock className="h-3.5 w-3.5 text-ink-500" />
                       </span>
                     )}

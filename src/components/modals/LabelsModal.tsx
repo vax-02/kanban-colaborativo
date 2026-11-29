@@ -101,7 +101,7 @@ export default function LabelsModal({ boardId, onClose }: Props) {
       title="Gestionar etiquetas"
       subtitle="Crea y edita el catálogo de etiquetas del tablero."
       icon={
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/120/12 text-brand-600 dark:text-brand-300">
           <Tag className="h-5 w-5" />
         </span>
       }

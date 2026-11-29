@@ -290,7 +290,7 @@ export default function MembersPage() {
                         return (
                           <li
                             key={m.id}
-                            className={`flex flex-wrap items-center gap-3.5 px-4 py-3.5 transition hover:bg-ink-50 ${
+                            className={`flex flex-wrap items-center gap-3.5 px-4 py-3.5 transition hover:bg-ink-100 ${
                               i > 0 ? 'border-t border-ink-100' : ''
                             }`}
                           >
@@ -307,7 +307,7 @@ export default function MembersPage() {
                                   {m.nombre} {m.apellidos}
                                 </p>
                                 {isMe && (
-                                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">
+                                  <span className="rounded-full bg-brand-500/12 px-2 py-0.5 text-[10px] font-bold text-brand-600">
                                     TÚ
                                   </span>
                                 )}

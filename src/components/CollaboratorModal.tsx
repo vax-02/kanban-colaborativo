@@ -249,7 +249,7 @@ export default function CollaboratorModal({ boardId, onClose }: Props) {
                 key={b.id}
                 type="button"
                 onClick={() => selectBoard(b.id)}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-ink-200 bg-surface px-3 py-2 text-xs font-semibold text-ink-700 transition hover:border-brand-300 hover:bg-brand-50"
+                className="flex cursor-pointer items-center gap-2 rounded-xl border border-ink-200 bg-surface px-3 py-2 text-xs font-semibold text-ink-700 transition hover:border-brand-300 hover:bg-brand-500/120/12"
               >
                 <span
                   className="h-2.5 w-2.5 rounded-full"
@@ -265,7 +265,7 @@ export default function CollaboratorModal({ boardId, onClose }: Props) {
       {selectedBoardId && (
         <>
           {/* Rol con el que se invita */}
-          <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50/50 p-3">
+          <div className="mb-4 rounded-xl border border-brand-200 bg-brand-500/12/50 p-3">
             <div className="flex flex-wrap items-center gap-2">
               <label
                 htmlFor="invite-role"
@@ -484,7 +484,7 @@ export default function CollaboratorModal({ boardId, onClose }: Props) {
                         <p className="truncate text-sm font-semibold text-ink-800">
                           {m.nombre} {m.apellidos}
                           {m.id === me?.id && (
-                            <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-600">
+                            <span className="ml-2 rounded-full bg-brand-500/12 px-2 py-0.5 text-[10px] font-bold text-brand-600">
                               TÚ
                             </span>
                           )}

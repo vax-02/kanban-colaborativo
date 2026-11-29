@@ -184,7 +184,7 @@ export default function ChatPage() {
                     <button
                       type="button"
                       onClick={() => void startWith(c)}
-                      className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-ink-50"
+                      className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-ink-100"
                     >
                       <Avatar
                         initials={c.iniciales}
@@ -222,7 +222,7 @@ export default function ChatPage() {
                         type="button"
                         onClick={() => void openConversation(conv.id)}
                         className={`flex w-full cursor-pointer items-center gap-3 border-b border-ink-100 px-3.5 py-3 text-left transition ${
-                          active ? 'bg-brand-50' : 'hover:bg-ink-50'
+                          active ? 'bg-brand-500/12' : 'hover:bg-ink-100'
                         }`}
                       >
                         <Avatar

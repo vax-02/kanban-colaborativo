@@ -37,17 +37,18 @@ html {
 
 html.dark {
   color-scheme: dark;
-  --color-surface: #1e293b;
-  --color-ink-50: #0f172a;
-  --color-ink-100: #1e293b;
-  --color-ink-200: #334155;
-  --color-ink-300: #475569;
-  --color-ink-400: #64748b;
-  --color-ink-500: #94a3b8;
-  --color-ink-600: #cbd5e1;
-  --color-ink-700: #e2e8f0;
-  --color-ink-800: #f1f5f9;
-  --color-ink-900: #f8fafc;
+  /* Grafito Profundo - alto contraste */
+  --color-surface: #161b22;
+  --color-ink-50: #0d1117;
+  --color-ink-100: #21262d;
+  --color-ink-200: #30363d;
+  --color-ink-300: #484f58;
+  --color-ink-400: #8b949e;
+  --color-ink-500: #b6c2cf;
+  --color-ink-600: #cdd9e5;
+  --color-ink-700: #e6edf3;
+  --color-ink-800: #eef3f8;
+  --color-ink-900: #f6f8fa;
 }
 
 @layer base {
@@ -89,7 +90,7 @@ html.dark {
 
 @layer components {
   .input {
-    @apply w-full rounded-xl border border-ink-200 bg-surface px-4 py-2.5 text-sm text-ink-800 placeholder:text-ink-400 outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+    @apply w-full rounded-xl border border-ink-200 bg-surface px-4 py-2.5 text-sm text-ink-800 placeholder:text-ink-400 outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/15 dark:bg-ink-100/40;
   }
 
   .btn {
@@ -97,15 +98,15 @@ html.dark {
   }
 
   .btn-primary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white shadow-sm shadow-brand-200 hover:bg-brand-700;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white shadow-sm shadow-brand-200 hover:bg-brand-700 dark:shadow-none;
   }
 
   .btn-ghost {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 border border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-50;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 border border-ink-200 bg-surface text-ink-700 hover:border-ink-300 hover:bg-ink-100;
   }
 
   .btn-soft {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-brand-50 text-brand-700 hover:bg-brand-100;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 bg-brand-500/10 text-brand-700 hover:bg-brand-500/15 dark:text-brand-300;
   }
 
   .avatar {

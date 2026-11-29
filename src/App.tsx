@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import Login from './pages/Login'
 import Layout from './pages/Layout'
 import Overview from './pages/Overview'
@@ -16,6 +16,30 @@ import { useAuthStore } from './store/authStore'
 import { useBoardsStore } from './store/boardsStore'
 import { useChatStore } from './store/chatStore'
 import { useNotificationsStore } from './store/notificationsStore'
+
+function RequireAuth() {
+  const ready = useAuthStore((s) => s.ready)
+  const user = useAuthStore((s) => s.user)
+
+  if (!ready) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-ink-50 text-sm text-ink-500">
+        Cargando sesión…
+      </div>
+    )
+  }
+
+  if (!user) return <Navigate to="/login" replace />
+  return <Outlet />
+}
+
+function PublicOnly() {
+  const ready = useAuthStore((s) => s.ready)
+  const user = useAuthStore((s) => s.user)
+  if (!ready) return null
+  if (user) return <Navigate to="/" replace />
+  return <Outlet />
+}
 
 function App() {
   const fetchMe = useAuthStore((s) => s.fetchMe)
@@ -60,19 +84,25 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/tableros/:boardId/amplia" element={<FullscreenBoardPage />} />
-      <Route element={<Layout />}>
-        <Route path="/" element={<Overview />} />
-        <Route path="/tableros" element={<Boards />} />
-        <Route path="/tableros/:boardId" element={<BoardPage />} />
-        <Route path="/mis-tareas" element={<MyTasksPage />} />
-        <Route path="/calendario" element={<CalendarPage />} />
-        <Route path="/mensajes" element={<ChatPage />} />
-        <Route path="/notificaciones" element={<NotificationsPage />} />
-        <Route path="/miembros" element={<MembersPage />} />
-        <Route path="/ajustes" element={<SettingsPage />} />
+      <Route element={<PublicOnly />}>
+        <Route path="/login" element={<Login />} />
       </Route>
+
+      <Route element={<RequireAuth />}>
+        <Route path="/tableros/:boardId/amplia" element={<FullscreenBoardPage />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Overview />} />
+          <Route path="/tableros" element={<Boards />} />
+          <Route path="/tableros/:boardId" element={<BoardPage />} />
+          <Route path="/mis-tareas" element={<MyTasksPage />} />
+          <Route path="/calendario" element={<CalendarPage />} />
+          <Route path="/mensajes" element={<ChatPage />} />
+          <Route path="/notificaciones" element={<NotificationsPage />} />
+          <Route path="/miembros" element={<MembersPage />} />
+          <Route path="/ajustes" element={<SettingsPage />} />
+        </Route>
+      </Route>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

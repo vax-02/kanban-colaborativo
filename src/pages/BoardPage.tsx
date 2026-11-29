@@ -268,7 +268,7 @@ function BoardLoader({ boardId }: { boardId: string }) {
           <button
             type="button"
             onClick={() => openModal({ type: 'boardMembers', boardId: board.id })}
-            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-600"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink-200 bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-600 dark:hover:text-brand-300"
           >
             <Users className="h-3.5 w-3.5" />
             {board.miembros.length} miembros
@@ -276,14 +276,14 @@ function BoardLoader({ boardId }: { boardId: string }) {
           <button
             type="button"
             onClick={() => openModal({ type: 'labels', boardId: board.id })}
-            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-600"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink-200 bg-surface px-2.5 py-1.5 text-[11px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-600 dark:hover:text-brand-300"
             title="Gestionar etiquetas del tablero"
           >
             <Tag className="h-3.5 w-3.5" />
             Etiquetas
           </button>
           {filtered && (
-            <span className="flex items-center gap-1.5 rounded-lg bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 ring-1 ring-brand-200">
+            <span className="flex items-center gap-1.5 rounded-lg bg-brand-500/12 px-2.5 py-1 text-[11px] font-semibold text-brand-700 ring-1 ring-brand-200">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               {filterCount} {filterCount === 1 ? 'filtro activo' : 'filtros activos'}
             </span>

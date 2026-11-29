@@ -42,10 +42,11 @@ function mix(base: string, target: string, weight: number): string {
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`
 }
 
-function applyAccent(accent: string) {
+function applyAccent(accent: string, effective: 'light' | 'dark') {
   const root = document.documentElement
   root.style.setProperty('--color-brand-500', accent)
-  const steps: Array<[string, string, number]> = [
+
+  const lightSteps: Array<[string, string, number]> = [
     ['50', '#ffffff', 0.92],
     ['100', '#ffffff', 0.84],
     ['200', '#ffffff', 0.68],
@@ -56,6 +57,21 @@ function applyAccent(accent: string) {
     ['800', '#000000', 0.36],
     ['900', '#000000', 0.5],
   ]
+
+  // Dark: tintes oscuros para fondos/badges, acento vibrante para texto/acciones.
+  const darkSteps: Array<[string, string, number]> = [
+    ['50', '#161b22', 0.88],
+    ['100', '#161b22', 0.78],
+    ['200', '#161b22', 0.62],
+    ['300', '#ffffff', 0.18],
+    ['400', '#ffffff', 0.08],
+    ['600', '#000000', 0.1],
+    ['700', '#000000', 0.22],
+    ['800', '#000000', 0.35],
+    ['900', '#000000', 0.45],
+  ]
+
+  const steps = effective === 'dark' ? darkSteps : lightSteps
   for (const [step, target, weight] of steps) {
     root.style.setProperty(`--color-brand-${step}`, mix(accent, target, weight))
   }
@@ -73,7 +89,7 @@ function applyTheme(theme: ThemeMode, accent: string) {
   const effective = resolveTheme(theme)
   root.classList.toggle('dark', effective === 'dark')
   root.dataset.theme = effective
-  applyAccent(accent)
+  applyAccent(accent, effective)
 }
 
 export const useThemeStore = create<ThemeStore>()(
@@ -86,7 +102,7 @@ export const useThemeStore = create<ThemeStore>()(
       }
 
       return {
-        theme: 'light',
+        theme: 'dark',
         accent: ACCENT_PRESETS[0],
         setTheme: (theme) => {
           set({ theme })

@@ -77,22 +77,22 @@ export default function Sidebar() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `group flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition ${
       isActive
-        ? 'bg-brand-50 text-brand-700'
-        : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'
+        ? 'bg-brand-500/120/12 text-brand-700 dark:text-brand-300'
+        : 'text-ink-600 hover:bg-ink-100 hover:text-ink-900'
     }`
 
   return (
     <aside className="flex w-64 shrink-0 flex-col bg-surface border-r border-ink-200">
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 shadow-sm shadow-brand-200">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 shadow-sm shadow-brand-200 dark:shadow-none">
           <KanbanSquare className="h-5 w-5 text-white" />
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[15px] font-bold tracking-tight text-ink-900">
             TaskFlow
           </span>
-          <span className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-600">
+          <span className="rounded-md bg-brand-500/12 px-1.5 py-0.5 text-[10px] font-bold text-brand-600">
             TEAM
           </span>
         </div>
@@ -191,8 +191,8 @@ export default function Sidebar() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition ${
                       isActive
-                        ? 'bg-brand-50 text-brand-700'
-                        : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'
+                        ? 'bg-brand-500/120/12 text-brand-700 dark:text-brand-300'
+                        : 'text-ink-600 hover:bg-ink-100 hover:text-ink-900'
                     }`
                   }
                 >
@@ -220,8 +220,8 @@ export default function Sidebar() {
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition ${
               isActive
-                ? 'bg-brand-50 text-brand-700'
-                : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'
+                ? 'bg-brand-500/120/12 text-brand-700 dark:text-brand-300'
+                : 'text-ink-600 hover:bg-ink-100 hover:text-ink-900'
             }`
           }
         >
